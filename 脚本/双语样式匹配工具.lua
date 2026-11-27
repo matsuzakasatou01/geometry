@@ -1,7 +1,7 @@
 script_name = "双语样式匹配工具"
 script_description = "根据参考样式计算目标样式的参数，使之在视觉上与参考样式相匹配（支持中日韩字体）"
 script_author = "松坂さとう"
-script_version = "4.0.5"
+script_version = "4.0.6"
 
 include("karaskel.lua")
 local OK,Yutils = pcall(require,"Yutils")
@@ -297,9 +297,9 @@ function match_bilingual_styles(subs)
     else
         local max_comp = resy/216
         if source.align >= 7 then
-            target_line.margin_t = round(source.margin_t + y0 - target_body_height + y3 + math.min(margin/5,max_comp))
+            target_line.margin_t = round(source.margin_t + y0 - target_body_height + y3 + math.min(margin/5,max_comp) - 1)
         else
-            target_line.margin_t = round(source.margin_t + source_body_height - y1 - y2 - math.min(margin/6,max_comp))
+            target_line.margin_t = round(source.margin_t + source_body_height - y1 - y2 - math.min(margin/6,max_comp) + 1)
         end
     end
     local swap_lr = source.align + target.align == 10 and (source.align % 6 ~= 2 or result.swap_lr_margin)
