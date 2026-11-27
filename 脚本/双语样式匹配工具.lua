@@ -1,7 +1,7 @@
 script_name = "双语样式匹配工具"
 script_description = "根据参考样式计算目标样式的参数，使之在视觉上与参考样式相匹配（支持中日韩字体）"
 script_author = "松坂さとう"
-script_version = "4.0.4"
+script_version = "4.0.5"
 
 include("karaskel.lua")
 local OK,Yutils = pcall(require,"Yutils")
@@ -16,8 +16,10 @@ function match_bilingual_styles(subs)
         end
     end
     aegisub_exit(not OK,"请先安装 Yutils 库\nhttps://github.com/Youka/Yutils/blob/T1/src/Yutils.lua")
+    local resx,resy = aegisub.video_size()
+    aegisub_exit(not resy,"请先打开视频")
     local meta,styles = karaskel.collect_head(subs)
-    aegisub_exit(not meta.playresy,"请先打开视频")
+    aegisub_exit(resx ~= meta.res_x or resy ~= meta.res_y,"脚本分辨率和视频分辨率必须一致")
     local style_names = {}
     for name in pairs(styles) do
         if type(name) == "string" and string.find(name,"^%S") and string.find(name,"%S$") and name ~= "n" and not string.find(name,"-furigana$") then
@@ -121,7 +123,7 @@ function match_bilingual_styles(subs)
     local map = {[1] = "1 或 7 或 9",[2] = "2 或 8",[3] = "3 或 7 或 9",[4] = "",[5] = "",[6] = "",[7] = "1 或 3 或 7",[8] = "2 或 8",[9] = "1 或 3 或 9"}
     aegisub_exit(map[source.align] == "","参考样式的对齐方式不能为 "..tostring(source.align))
     aegisub_exit(not string.find(map[source.align],tostring(target.align)),"目标样式的对齐方式必须为 "..map[source.align])
-    local max_margin = math.floor(tonumber(meta.playresy)/4)
+    local max_margin = math.floor(resy/4)
     aegisub_exit(source.margin_t > max_margin,"参考样式垂直边距不能大于 %d",max_margin)
     local source_font = Yutils.decode.create_font(source.fontname,source.bold,false,false,false,source.fontsize,source.scale_x/100,source.scale_y/100)
     aegisub_exit(source_font.text_to_shape("一") == "","参考样式字号过大")
@@ -293,11 +295,11 @@ function match_bilingual_styles(subs)
             target_line.margin_t = round(source.margin_t + distance + source_body_height - y0 - target_body_height + y3 + outline + target_line.shadow*alpha_coef(target_line.color4))
         end
     else
-        local max_margin_comp = tonumber(meta.playresy)/216
+        local max_comp = resy/216
         if source.align >= 7 then
-            target_line.margin_t = round(source.margin_t + y0 - target_body_height + y3 + math.min(margin/5,max_margin_comp))
+            target_line.margin_t = round(source.margin_t + y0 - target_body_height + y3 + math.min(margin/5,max_comp))
         else
-            target_line.margin_t = round(source.margin_t + source_body_height - y1 - y2 - math.min(margin/6,max_margin_comp))
+            target_line.margin_t = round(source.margin_t + source_body_height - y1 - y2 - math.min(margin/6,max_comp))
         end
     end
     local swap_lr = source.align + target.align == 10 and (source.align % 6 ~= 2 or result.swap_lr_margin)
