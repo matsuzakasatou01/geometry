@@ -1,7 +1,7 @@
 script_name = "双语样式匹配工具"
 script_description = "根据参考样式计算目标样式的参数，使之在视觉上与参考样式相匹配（支持中日韩字体）"
 script_author = "松坂さとう"
-script_version = "4.0.6"
+script_version = "4.0.7"
 
 include("karaskel.lua")
 local OK,Yutils = pcall(require,"Yutils")
@@ -20,6 +20,7 @@ function match_bilingual_styles(subs)
     aegisub_exit(not resy,"请先打开视频")
     local meta,styles = karaskel.collect_head(subs)
     aegisub_exit(resx ~= meta.res_x or resy ~= meta.res_y,"脚本分辨率和视频分辨率必须一致")
+    aegisub_exit(meta.scripttype ~= "v4.00+","只支持 ASS 样式")
     local style_names = {}
     for name in pairs(styles) do
         if type(name) == "string" and string.find(name,"^%S") and string.find(name,"%S$") and name ~= "n" and not string.find(name,"-furigana$") then
