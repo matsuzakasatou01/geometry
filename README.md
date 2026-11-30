@@ -115,7 +115,7 @@ https://github.com/user-attachments/assets/5ae24e22-2215-4123-9fc2-610fb57cb272
 
 ##### B站教程
 
-此脚本更详细的说明请见 [B站教程](https://www.bilibili.com/video/BV1kAhq69Eii?vd_source=6df8fb6687b936d34db1b244f6a15be5) ，包括使用方法和代码讲解。需注意这是 `v4.0.2` 版的教程，当前最新版本为 `v4.0.6` 。B站 和 GitHub 的代码及文档如果不一致，以 GitHub 为准。
+此脚本更详细的说明请见 [B站教程](https://www.bilibili.com/video/BV1kAhq69Eii?vd_source=6df8fb6687b936d34db1b244f6a15be5) ，包括使用方法和代码讲解。需注意这是 `v4.0.2` 版的教程，部分内容不是最新的。B站 和 GitHub 的代码及文档如果不一致，以 GitHub 为准。
 
 ##### 算法原理
 
