@@ -6,11 +6,11 @@
 
 - 函数库和脚本
 
-  采用 [GPL-3.0 许可证](LICENSE) 授权。具体包括 `geometry.lua` 和「脚本」文件夹下的所有 `lua` 脚本。
+  采用 **[GPL-3.0 许可证](LICENSE)** 授权。具体包括 `geometry.lua` 和「脚本」文件夹下的所有 `lua` 脚本。
 
 - 模板和文档
 
-  采用 [CC BY-NC-SA 4.0 协议](https://creativecommons.org/licenses/by-nc-sa/4.0/) 授权。具体包括「模板」文件夹下的所有 `ass` 字幕文件、`几何库geometry函数介绍.pdf` 和 `README.md` 。
+  采用 **[CC BY-NC-SA 4.0 协议](https://creativecommons.org/licenses/by-nc-sa/4.0/)** 授权。具体包括「模板」文件夹下的所有 `ass` 字幕文件、`几何库geometry函数介绍.pdf` 和 `README.md` 。
 
 **请尊重原作者的劳动成果，务必遵守相关协议。**
 
