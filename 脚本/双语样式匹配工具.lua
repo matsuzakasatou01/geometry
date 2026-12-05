@@ -1,7 +1,7 @@
 script_name = "双语样式匹配工具"
 script_description = "根据参考样式计算目标样式的参数，使之在视觉上与参考样式相匹配（支持中日韩字体）"
 script_author = "松坂さとう"
-script_version = "4.0.7"
+script_version = "4.1.0"
 
 include("karaskel.lua")
 local OK,Yutils = pcall(require,"Yutils")
@@ -101,12 +101,13 @@ function match_bilingual_styles(subs)
     end
     local button,result = aegisub.dialog.display(dialog_config,{"确定","取消"},{ok = "确定",cancel = "取消"})
     aegisub_exit(button ~= "确定")
-    aegisub_exit(result.source_style == result.target_style,"目标样式不能与参考样式相同")
+    local source_upper_style,target_upper_style = string.upper(result.source_style),string.upper(result.target_style)
+    aegisub_exit(source_upper_style == target_upper_style,"目标样式不能与参考样式相同")
     local both_lang = check_language(result.source_style) and check_language(result.target_style)
     local function strip_lang(style)
-        return style:upper():gsub("JP",""):gsub("KR",""):gsub("TW",""):gsub("HK",""):gsub("CN","")
+        return style:gsub("JP",""):gsub("KR",""):gsub("TW",""):gsub("HK",""):gsub("CN","")
     end
-    aegisub_exit(both_lang and strip_lang(result.source_style) ~= strip_lang(result.target_style),"目标样式除语言标识外应与参考样式相同")
+    aegisub_exit(both_lang and strip_lang(source_upper_style) ~= strip_lang(target_upper_style),"目标样式除语言标识外应与参考样式相同")
     local source,target = styles[result.source_style],styles[result.target_style]
     aegisub_exit(source.underline,"参考样式不能开启下划线")
     aegisub_exit(source.strikeout,"参考样式不能开启删除线")
@@ -286,14 +287,10 @@ function match_bilingual_styles(subs)
     end
     if same_align then
         local distance = (y1 - y0 + y3 - y2) * 0.15
-        local function alpha_coef(color)
-            return (1-(select(4,extract_color(color))/255)^2)/2
-        end
-        local outline = source.outline * alpha_coef(source.color3) + target_line.outline * alpha_coef(target_line.color3)
         if source.align >= 7 then
-            target_line.margin_t = round(source.margin_t + distance + y1 - y2 + outline + source.shadow*alpha_coef(source.color4))
+            target_line.margin_t = round(source.margin_t + distance + y1 - y2)
         else
-            target_line.margin_t = round(source.margin_t + distance + source_body_height - y0 - target_body_height + y3 + outline + target_line.shadow*alpha_coef(target_line.color4))
+            target_line.margin_t = round(source.margin_t + distance + source_body_height - y0 - target_body_height + y3)
         end
     else
         local max_comp = resy/216
