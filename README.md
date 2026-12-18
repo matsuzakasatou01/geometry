@@ -38,7 +38,7 @@
 
 #### 双语样式匹配工具
 
-<img src="https://github.com/user-attachments/assets/fc759518-1708-43f2-8d00-aee54987908f" width="30%">
+<img src="https://github.com/user-attachments/assets/fc759518-1708-43f2-8d00-aee54987908f" width="35%">
 
 ##### 简介
 
