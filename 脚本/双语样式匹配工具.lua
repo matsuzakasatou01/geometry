@@ -1,7 +1,7 @@
 script_name = "双语样式匹配工具"
 script_description = "根据参考样式计算目标样式的参数，使之在视觉上与参考样式相匹配（支持中日韩字体）"
 script_author = "松坂さとう"
-script_version = "4.1.1"
+script_version = "4.2.0"
 
 include("karaskel.lua")
 local OK,Yutils = pcall(require,"Yutils")
@@ -205,7 +205,7 @@ function match_bilingual_styles(subs)
     local target_wids,target_heis = measure_font(target_font)
     local new_fontsize = round(source.fontsize * source_wids / target_wids * length_ratio)
     aegisub_exit(new_fontsize == 0,"参考样式字号过小或面积比值过小")
-    local new_scale_y = round(source.scale_y * target_wids / source_wids * source_heis / target_heis)
+    local new_scale_y = round(source.scale_y * target_wids / source_wids * source_heis / target_heis,aegisub.version and 2 or 0)
     aegisub_exit(new_scale_y == 0,"参考样式垂直缩放过小")
     local transition_font = Yutils.decode.create_font(target.fontname,target.bold,false,false,false,new_fontsize,source.scale_x/100,new_scale_y/100)
     aegisub_exit(transition_font.text_to_shape("一") == "","参考样式字号过大或面积比值过大")
@@ -224,7 +224,7 @@ function match_bilingual_styles(subs)
         direction = ({["日/韩 -> 中"] = 1,["中 -> 日/韩"] = -1})[result.language] or 0
     end
     local spacing = source.spacing + ((source_body_width + source_wids * (direction * 0.015 - 1) / #text) * length_ratio - target_body_width + transition_wids / #text) / source.scale_x * 100
-    local target_spacing = round(spacing,1)
+    local target_spacing = round(spacing,aegisub.version and 3 or 1)
     local need_layer_processing = same_align and (result.source_layer ~= -1 or result.target_layer ~= -1)
     local have_template = false
     if target_spacing < 0 or need_layer_processing then
@@ -243,7 +243,8 @@ function match_bilingual_styles(subs)
         end
     end
     if target_spacing < 0 then
-        local source_spacing = same_align and math.ceil(-spacing/length_ratio*10)/10 or -target_spacing
+        local spacing_scale = aegisub.version and 1000 or 10
+        local source_spacing = same_align and math.ceil(-spacing/length_ratio*spacing_scale)/spacing_scale or -target_spacing
         local dlg_cfg = {label(string.format("目标样式字间距计算结果为负值，可以从以下两种方案中选择进行调整：\n方案一：参考样式字间距调大 %s\n方案二：目标样式字幕行添加标签 \\fsp%s（仅在没有特效模板行时可选）\n\n注：此错误通常是因为参考样式字体侧边距过小或目标样式字体侧边距过大",source_spacing,target_spacing))}
         local btn = aegisub.dialog.display(dlg_cfg,have_template and {"方案一","取消"} or {"方案一","方案二","取消"},{ok = "方案一",cancel = "取消"})
         if btn == "方案一" then
@@ -299,8 +300,9 @@ function match_bilingual_styles(subs)
     end
     if result.calculate_outline_and_shadow then
         local border_scale = area_ratio ^ (1/6)
-        target_line.outline = round(source.outline * border_scale,1)
-        target_line.shadow = round(source.shadow * border_scale,1)
+        local decimal = aegisub.version and 2 or 1
+        target_line.outline = round(source.outline * border_scale,decimal)
+        target_line.shadow = round(source.shadow * border_scale,decimal)
     end
     target_line.borderstyle = 1
     target_line.scale_x = source.scale_x
