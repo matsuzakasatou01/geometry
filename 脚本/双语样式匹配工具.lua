@@ -1,7 +1,7 @@
 script_name = "双语样式匹配工具"
 script_description = "根据参考样式计算目标样式的参数，使之在视觉上与参考样式相匹配（支持中日韩字体）"
 script_author = "松坂さとう"
-script_version = "4.2.0"
+script_version = "4.2.1"
 
 include("karaskel.lua")
 local OK,Yutils = pcall(require,"Yutils")
@@ -130,7 +130,7 @@ function match_bilingual_styles(subs)
     local source_font = Yutils.decode.create_font(source.fontname,source.bold,false,false,false,source.fontsize,source.scale_x/100,source.scale_y/100)
     local target_font = Yutils.decode.create_font(target.fontname,target.bold,false,false,false,source.fontsize,source.scale_x/100,source.scale_y/100)
     aegisub_exit(source_font.text_to_shape("一") == "" or target_font.text_to_shape("一") == "","参考样式字号过大")
-    local text = {"二","十","三","上","川","口","日","月","夕","木","田","白","目","生","血","自","走","品","星","重"}
+    local text = {"二","十","三","上","川","口","日","月","王","木","田","白","目","生","血","自","走","品","星","重"}
     local function update_extreme(t,x1,x2,x3,x4,min_val,max_val)
         if t > 0 and t < 1 then
             local val = x1*(1-t)^3 + 3*x2*t*(1-t)^2 + 3*x3*t^2*(1-t) + x4*t^3
